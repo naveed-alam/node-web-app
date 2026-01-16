@@ -11,11 +11,11 @@ This is an old Node.js-based web application that provides a basic chatting syst
 ## Technology Stack
 - Node.js
 - Express.js
-- Socket.io
 - MYSQL Database
 
 ## Setup
 Install dependencies and start the server using npm.
+Use practice.sql file as a database.
 
 ## Usage
 Register a user account, log in, and start chatting with other users.
