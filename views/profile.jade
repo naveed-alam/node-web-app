@@ -1,0 +1,54 @@
+html
+	head
+		title title
+		style
+			include bootstrap.min.css
+		script
+			include ajax.js
+	body(id='show')
+		-var menu=['navbar','navbar-default','col-md-12']
+		-var menu1=['nav','navbar-nav']
+		div(class=menu)
+			ul(class=menu1)
+				li
+					a(onclick="func('./','show')") home
+				li
+					a(onclick="func('/allusers','show')") all users
+				li(style={ 'margin-left' : '1000px' })
+					if id==undefined
+						li(style={'margin-left':'900px;'})
+							a(onclick="func('/account','show')") create account
+						li
+							a(onclick="func('/login','show')") sign in
+					else if id!=undefined
+						a(onclick="func('/profile?id=+id','show')")=name
+		div(class="col-md-4")
+			p Name:
+				span=data[0].name
+			p Email:
+				span=data[0].email
+		div(class="col-md-5")
+			table(class="table table-bordered col-md-3")
+				tr
+					th father name
+					th date of birth
+					th address
+					th mobile no
+				tr
+					td=data[0].fname
+					td=data[0].dob
+					td=data[0].address
+					td=data[0].mob
+		div(class="col-md-3")
+			if data[0].photo!=0
+				img(src="../upload/"+data[0].photo class="img img-responsive" width='100' height="100")
+			else
+				if id==data[0].id
+					form(action="/uploadPic?id="+id method="post" enctype="multipart/form-data")
+						div(class="form-group")
+							input(type="file" name="photo" class="form-control")
+						input(type="submit" class="btn btn-primary")
+				else
+					span no picture uploaded
+			if id
+				a(onclick="func('/logout','show')") logout

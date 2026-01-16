@@ -1,0 +1,14 @@
+div(class=menu)
+			ul(class=menu1)
+				li
+					a(onclick="func('./','show')") home
+				li
+					a(onclick="func('/allusers','show')") all users
+				if id==undefined
+					li(style={'margin-left':'900px;'})
+						a(onclick="func('/account','show')") create account
+					li
+						a(onclick="func('/login','show')") sign in
+				else
+					li(style={'margin-left':'1000px;'})
+						a(onclick="func('/profile?id=+id','show')")=name

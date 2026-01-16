@@ -1,0 +1,25 @@
+html
+	head
+		title login to your account
+		style
+			include bootstrap.min.css
+		script
+			include ajax.js
+		body(id='show')
+			-var menu=['navbar','navbar-default','col-md-12']
+			-var menu1=['nav','navbar-nav']
+			include header.jade
+			div(class="col-md-4")
+			div(class="col-md-4")
+				h2 Login to your account
+				form( method='GET')
+					div(class="form-group col-md-6" style={float:'left'})
+						label Email
+						input(type="text" name="eml" class="form-control" placeholder="enter email" id="email" required)
+					div(class="form-group col-md-6" style={float:'left'})
+						label Password
+						input(type="text" name="pass" class="form-control" placeholder="enter password" id="pass" required)
+					div(class="form-group col-md-6")
+						input(type="button" class="btn btn-primary" ONCLICK="login('/signin','show')" value="Login")
+					p(style="color:red" id="alert")=alert
+					

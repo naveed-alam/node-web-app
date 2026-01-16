@@ -1,0 +1,40 @@
+html
+	head
+		title=page_title
+		style
+			include bootstrap.min.css
+		script
+			include ajax.js
+	body(id="show")
+		-var menu=['navbar','navbar-default','col-md-12']
+		-var menu1=['nav','navbar-nav']
+		include header.jade
+		div(class="col-md-4")
+		div(class="col-md-4")
+			h2 Create your account
+			form(method='post',action='/accountsubmit')
+				div(class="form-group col-md-6" style={float:'left'})
+					label name
+					input(type="text" name="name" class="form-control")
+				div(class="form-group col-md-6" style={float:'left'})
+					label father name
+					input(type="text" name="fname" class="form-control")
+				div(class="form-group" style={clear:'both'})
+					label email
+					input(type="text" name="email" class="form-control")
+				div(class="form-group")
+					label password
+					input(type="text" name="password" class="form-control")
+				div(class="form-group")
+					label date of birth
+					input(type="text" name="dob" class="form-control")
+				div(class="form-group")
+					label mobile NO
+					input(type="text" name="mob" class="form-control")
+				div(class="form-group")
+					label address
+					textarea(type="text" name="address" class="form-control")
+				//div(class="form-group")
+					//label Photo
+					//input(type="file" name="thumbnail" class="form-control")
+				input(type="submit" class="btn btn-primary")

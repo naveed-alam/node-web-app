@@ -1,0 +1,33 @@
+html
+	head
+		title title
+		style
+			include bootstrap.min.css
+		script
+			include ajax.js
+	body(id='show')
+		-var menu=['navbar','navbar-default','col-md-12']
+		-var menu1=['nav','navbar-nav']
+		div(class=menu)
+			ul(class=menu1)
+				li
+					a(onclick="func('./','show')") home
+				li
+					a(onclick="func('/allusers','show')") all users
+				if id==undefined
+					li(style={'margin-left':'900px;'})
+						a(onclick="func('/account','show')") create account
+					li
+						a(onclick="func('/login','show')") sign in
+				else
+					li(style={'margin-left':'1000px;'})
+						a(onclick="func('/profile?id=#{id}','show')")=name
+		div(class="col-md-4")
+			h2 All users
+			-for(i=0;i<length;i++)
+				div(class="col-md-8")
+					span=data[i].name
+					span(style={'float':'right'})
+						if id!=undefined
+							a(onclick="func('/form?data=#{data[i].id}','show')")  chat
+						a(onclick="func('/profile?data=#{data[i].id}','show')") view profile 
